@@ -1,0 +1,132 @@
+databricks_azure/
+├─ notebooks/                         # Databricks-facing orchestration
+│  └─ run_pipeline.py                 # Driver to launch pipeline (params, environment)
+│
+├─ resources/                         # Databricks Asset Bundle / deployment descriptors
+│  └─ bundle.yml                      # Jobs/tasks/cluster definitions
+│
+├─ src/                               # Installable Python package source
+│  └─ schwab_etl/                     # Core ETL library (medallion pattern)
+│     ├─ __init__.py                  # Package init
+│     ├─ __main__.py                  # CLI/module entrypoint (python -m schwab_etl)
+│     ├─ main.py                      # Pipeline coordinator / dispatcher
+│     ├─ config.py                    # Env/config management
+│     ├─ jdbc.py                      # External DB connectivity helpers
+│     ├─ bronze_ingest.py             # Bronze stage ingestion
+│     ├─ silver_transform.py          # Silver stage transformations
+│     └─ gold_aggregates.py           # Gold stage aggregates/curation
+│
+├─ pyproject.toml                     # Packaging + tooling config
+├─ requirements-dev.txt               # Dev dependencies
+├─ project_info.docx                  # Documentation
+├─ required_packages.docx             # Documentation
+└─ .venv/                             # Local virtual environment (local only)
+
+
+logical project structure inferred from the layout in your screenshot, organized by role (entrypoints, package code, configuration, artifacts, docs). I’m assuming this is a Databricks-oriented ETL project packaged as a Python module (schwab_etl) and driven either via notebooks or a CLI/module entrypoint.
+
+1) High-level logical layers
+A. Orchestration / Entry Points
+
+notebooks/run_pipeline.py
+A notebook-adjacent driver script: typically used to trigger the pipeline in Databricks (or locally) and pass runtime parameters (env, dates, incremental flags).
+
+src/schwab_etl/__main__.py
+The package “module entry” (python -m schwab_etl). Often wraps argument parsing and calls the pipeline.
+
+src/schwab_etl/main.py
+The internal “main” pipeline coordinator (builds Spark session/config, dispatches bronze/silver/gold steps).
+
+B. Pipeline Implementation (Medallion ETL)
+
+Inside src/schwab_etl/ you have medallion-stage modules:
+
+bronze_ingest.py: raw ingestion (landing → bronze); file reads, schema inference/enforcement, raw persistence.
+
+silver_transform.py: cleaned/standardized transformations (bronze → silver); deduping, type normalization, business rules.
+
+gold_aggregates.py: curated aggregates (silver → gold); final tables, metrics, reporting-ready datasets.
+
+C. Shared Infrastructure / Utilities
+
+config.py: configuration loading and environment abstraction (paths, catalog/schema, table names, secrets).
+
+jdbc.py: JDBC connectivity helpers (read/write to RDBMS, credential handling, driver options).
+
+__init__.py: package initialization.
+
+D. Packaging + Databricks Deployment
+
+resources/bundle.yml
+Strong signal this is a Databricks Asset Bundle (DAB) project: defines jobs, clusters, tasks, artifacts, permissions.
+
+pyproject.toml
+Modern Python packaging metadata (build system, dependencies, entrypoints, tool configs).
+
+requirements-dev.txt
+Dev dependencies (linters, tests, formatting, local tooling).
+
+E. Build Artifacts (generated)
+
+src/schwab_etl.egg-info/
+Generated packaging metadata (should typically not be committed unless you intentionally vendor it).
+
+F. Documentation / Project Admin
+
+project_info.docx, required_packages.docx
+Project documentation and dependency notes.
+
+2) Proposed “logical tree” (role-based)
+databricks_azure/
+├─ notebooks/                         # Databricks-facing orchestration
+│  └─ run_pipeline.py                 # Driver to launch pipeline (params, environment)
+│
+├─ resources/                         # Databricks Asset Bundle / deployment descriptors
+│  └─ bundle.yml                      # Jobs/tasks/cluster definitions
+│
+├─ src/                               # Installable Python package source
+│  └─ schwab_etl/                     # Core ETL library (medallion pattern)
+│     ├─ __init__.py                  # Package init
+│     ├─ __main__.py                  # CLI/module entrypoint (python -m schwab_etl)
+│     ├─ main.py                      # Pipeline coordinator / dispatcher
+│     ├─ config.py                    # Env/config management
+│     ├─ jdbc.py                      # External DB connectivity helpers
+│     ├─ bronze_ingest.py             # Bronze stage ingestion
+│     ├─ silver_transform.py          # Silver stage transformations
+│     └─ gold_aggregates.py           # Gold stage aggregates/curation
+│
+├─ pyproject.toml                     # Packaging + tooling config
+├─ requirements-dev.txt               # Dev dependencies
+├─ project_info.docx                  # Documentation
+├─ required_packages.docx             # Documentation
+└─ .venv/                             # Local virtual environment (local only)
+
+3) How the flow likely works (execution narrative)
+
+Trigger: notebooks/run_pipeline.py (Databricks job task or ad-hoc run)
+
+Bootstrap: loads config (config.py), initializes Spark, sets up paths/catalog.
+
+Execute stages:
+
+bronze_ingest.py reads raw sources → writes bronze tables
+
+silver_transform.py cleans bronze → writes silver tables
+
+gold_aggregates.py aggregates silver → writes gold tables
+
+External IO (optional): jdbc.py used wherever RDBMS integration is needed.
+
+Deployment: resources/bundle.yml defines how Databricks runs the above (clusters/jobs/tasks).
+
+4) Practical structure recommendations (optional but common)
+
+Treat src/schwab_etl.egg-info/ as generated: usually exclude from git.
+
+Consider adding:
+
+tests/ for unit/integration tests
+
+conf/ or resources/config/ for environment YAML/JSON (if not using bundle vars)
+
+utils/ module for shared Spark helpers, logging, schema definitions

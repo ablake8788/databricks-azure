@@ -1,0 +1,32 @@
+#.gitignore
+#git init
+#git status
+#git add .
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# Databricks / Spark
+.metastore_db/
+derby.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / local overrides
+.env
+*.env

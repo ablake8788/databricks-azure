@@ -1,0 +1,65 @@
+resources:
+  jobs:
+    schwab_etl_job:
+      name: schwab-etl-job
+      tasks:
+        - task_key: run_pipeline
+          job_cluster_key: job_cluster
+          python_wheel_task:
+            package_name: schwab_etl
+            entry_point: "__main__"
+          libraries:
+            - whl: ${artifacts.default}
+          environment_variables:
+            SQL_HOST: "{{secrets/kv-scope/sql_host}}"
+            SQL_PORT: "{{secrets/kv-scope/sql_port}}"
+            SQL_DATABASE: "{{secrets/kv-scope/sql_database}}"
+            SQL_USER: "{{secrets/kv-scope/sql_user}}"
+            SQL_PASSWORD: "{{secrets/kv-scope/sql_password}}"
+            SQL_ENCRYPT: "{{secrets/kv-scope/sql_encrypt}}"
+            SQL_TRUST_SERVER_CERTIFICATE: "{{secrets/kv-scope/sql_trust_server_certificate}}"
+            ADLS_BRONZE_PATH: "{{secrets/kv-scope/adls_bronze_path}}"
+            ADLS_SILVER_PATH: "{{secrets/kv-scope/adls_silver_path}}"
+            ADLS_GOLD_PATH: "{{secrets/kv-scope/adls_gold_path}}"
+#            INITIAL_LOAD: "false"
+            INITIAL_LOAD: "true"
+
+
+
+
+
+#bundle:
+#  name: schwab-etl
+#
+#workspace:
+#  host: ${DATABRICKS_HOST}
+#
+#artifacts:
+#  default:
+#    type: whl
+#    path: .
+#
+#resources:
+#  jobs:
+#    schwab_etl_job:
+#      name: schwab-etl-job
+#      tasks:
+#        - task_key: run_pipeline
+#          job_cluster_key: job_cluster
+#          python_wheel_task:
+#            package_name: schwab_etl
+#            entry_point: "__main__"
+#          libraries:
+#            - whl: ${artifacts.default}
+#          environment_variables:
+#            SECRET_SCOPE: "kv-scope"
+#            INITIAL_LOAD: "false"
+#      job_clusters:
+#        - job_cluster_key: job_cluster
+#          new_cluster:
+#            spark_version: "15.4.x-scala2.12"
+#            node_type_id: "Standard_DS3_v2"
+#            num_workers: 2
+#            spark_env_vars:
+#              PYSPARK_PYTHON: /databricks/python3/bin/python3
+

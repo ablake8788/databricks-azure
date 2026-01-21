@@ -1,0 +1,20 @@
+Create a Resource Group
+
+Step 1 — Create the Azure foundation (Resource Group + VNet)
+1.1 Create a Resource Group
+Subscription: your subscription
+Resource group: rg-schwab-dbx (example)
+Region: pick one region and keep it consistent (Databricks + ADLS should be same region)
+
+Subscription
+Azure subscription 1
+Resource group name rg-schwab-dbx
+Region
+Central US
+
+
+Create a Virtual Network (VNet)
+
+Resource group: rg-schwab-dbx
+Name: vnet-schwab-dbx
+Region: same as above

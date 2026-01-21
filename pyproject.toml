@@ -1,0 +1,31 @@
+# toml Tom’s Obvious, Minimal Language.
+#pyproject.toml is a standard configuration file for Python projects, written in TOML, that tells build tools and package managers how to build, package, and manage your project.
+#
+#What it’s used for
+#
+#Build system configuration (required for modern packaging)
+#Defines what tool builds your project (e.g., setuptools, hatchling, flit, poetry) and what build dependencies are needed.
+#
+#Project metadata (often replaces setup.py / setup.cfg)
+#Name, version, dependencies, Python version requirements, entry points, etc. (via PEP 621).
+#
+#Tool configuration in one place
+#Many tools store settings here (formatters/linters/test runners), e.g. Black, Ruff, isort, mypy, pytest.
+
+
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schwab-etl"
+version = "0.1.0"
+description = "MS SQL Server -> Azure Databricks Delta pipeline for SchwabQuotes_History"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["schwab_etl*"]

@@ -1,0 +1,48 @@
+databricks_azure/
+├─ notebooks/                         # Databricks-facing orchestration
+│  └─ run_pipeline.py                 # Driver to launch pipeline (params, environment)
+│
+├─ resources/                         # Databricks Asset Bundle / deployment descriptors
+│  └─ bundle.yml                      # Jobs/tasks/cluster definitions
+│
+├─ src/                               # Installable Python package source
+│  └─ schwab_etl/                     # Core ETL library (medallion pattern)
+│     ├─ __init__.py                  # Package init
+│     ├─ __main__.py                  # CLI/module entrypoint (python -m schwab_etl)
+│     ├─ main.py                      # Pipeline coordinator / dispatcher
+│     ├─ config.py                    # Env/config management
+│     ├─ jdbc.py                      # External DB connectivity helpers
+│     ├─ bronze_ingest.py             # Bronze stage ingestion
+│     ├─ silver_transform.py          # Silver stage transformations
+│     └─ gold_aggregates.py           # Gold stage aggregates/curation
+│
+├─ pyproject.toml                     # Packaging + tooling config
+├─ requirements-dev.txt               # Dev dependencies
+├─ project_info.docx                  # Documentation
+├─ required_packages.docx             # Documentation
+└─ .venv/                             # Local virtual environment (local only)
+
+bat
+cd C:\Ara\AZURE\python\working\databricks_azure
+dir
+
+
+01/21/2026  12:23 PM    <DIR>          .
+01/16/2026  06:22 PM    <DIR>          ..
+01/21/2026  12:23 PM    <DIR>          .idea
+01/16/2026  05:08 PM    <DIR>          .venv
+01/17/2026  10:44 AM               491 azure main
+01/21/2026  12:23 PM             1,485 databricks_azure_project_to_github.txt
+01/21/2026  12:16 PM    <DIR>          notebooks
+01/16/2026  02:48 PM            13,841 project_info.docx
+01/21/2026  12:00 PM            19,987 project_layout_info.docx
+01/21/2026  11:59 AM             6,219 project_structure.txt
+01/18/2026  11:16 AM             1,130 pyproject.toml
+01/16/2026  02:33 PM            14,499 required_packges.docx
+01/16/2026  02:21 PM               249 requirements-dev.txt
+01/16/2026  06:16 PM    <DIR>          resources
+01/16/2026  05:10 PM    <DIR>          src
+               8 File(s)         57,901 bytes
+               7 Dir(s)  196,297,617,408 bytes free
+
+cd C:\Ara\AZURE\python\working\databricks_azure
