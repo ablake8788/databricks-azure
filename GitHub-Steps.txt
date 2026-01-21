@@ -1,0 +1,9 @@
+####### github ########
+#git init
+#git status
+#git add .
+
+#git add src notebooks resources pyproject.toml requirements-dev.txt .gitignore
+#git commit -m "Initial commit: Databricks Schwab ETL pipeline structure"
+
+#git commit -m "Initial commit: Databricks Schwab ETL pipeline structure"
